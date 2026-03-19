@@ -8,10 +8,27 @@ var (
 	defaultViaIR                    = false
 	defaultOutputSelection          = map[string]map[string][]string{
 		"*": {
-			"*": {"evm.bytecode.object", "evm.deployedBytecode.object"},
+			"*": {"abi", "evm.bytecode.object", "evm.deployedBytecode.object"},
 		},
 	}
 	defaultEVMVersions = map[Version]EVMVersion{
+		"0.4.10": EVMVersionByzantium,
+		"0.4.11": EVMVersionByzantium,
+		"0.4.12": EVMVersionByzantium,
+		"0.4.13": EVMVersionByzantium,
+		"0.4.14": EVMVersionByzantium,
+		"0.4.15": EVMVersionByzantium,
+		"0.4.16": EVMVersionByzantium,
+		"0.4.17": EVMVersionByzantium,
+		"0.4.18": EVMVersionByzantium,
+		"0.4.19": EVMVersionByzantium,
+		"0.4.20": EVMVersionByzantium,
+		"0.4.21": EVMVersionByzantium,
+		"0.4.22": EVMVersionByzantium,
+		"0.4.23": EVMVersionByzantium,
+		"0.4.24": EVMVersionByzantium,
+		"0.4.25": EVMVersionByzantium,
+		"0.4.26": EVMVersionByzantium,
 		"0.5.0":  EVMVersionByzantium,
 		"0.5.1":  EVMVersionByzantium,
 		"0.5.2":  EVMVersionByzantium,

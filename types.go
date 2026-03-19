@@ -9,8 +9,9 @@ import (
 
 // Contract represents a compiled contract.
 type Contract struct {
-	Runtime     []byte // The runtime bytecode of the contract.
-	Constructor []byte // The constructor bytecode of the contract.
+	ABI         []json.RawMessage // The ABI of the contract.
+	Runtime     []byte            // The runtime bytecode of the contract.
+	Constructor []byte            // The constructor bytecode of the contract.
 	Code        []byte // Deprecated: The bytecode of the contract after deployment.
 	DeployCode  []byte // Deprecated: The bytecode to deploy the contract.
 }

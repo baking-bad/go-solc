@@ -78,8 +78,9 @@ func (c *Compiler) Compile(dir, contract string, opts ...Option) (*Contract, err
 	var con *Contract
 	for _, conMap := range out.Contracts {
 		for conName, c := range conMap {
-			if conName == contract {
+			if contract == "" || conName == contract {
 				con = &Contract{
+					ABI:         c.ABI,
 					Runtime:     c.EVM.DeployedBytecode.Object,
 					Constructor: c.EVM.Bytecode.Object,
 					Code:        c.EVM.DeployedBytecode.Object,
@@ -87,6 +88,9 @@ func (c *Compiler) Compile(dir, contract string, opts ...Option) (*Contract, err
 				}
 				break
 			}
+		}
+		if con != nil {
+			break
 		}
 	}
 	if con == nil {
@@ -120,8 +124,12 @@ func (c *Compiler) compile(baseDir, contract string, opts []Option) (*output, er
 		return nil, fmt.Errorf("%s is not a directory", baseDir)
 	}
 
-	// get absolute path of base directory
+	// get absolute path of base directory (resolve symlinks for solc compatibility)
 	absDir, err := filepath.Abs(baseDir)
+	if err != nil {
+		return nil, err
+	}
+	absDir, err = filepath.EvalSymlinks(absDir)
 	if err != nil {
 		return nil, err
 	}
@@ -132,9 +140,11 @@ func (c *Compiler) compile(baseDir, contract string, opts []Option) (*output, er
 		return nil, err
 	}
 
-	// add console.sol to src map
-	srcMap["console.sol"] = src{
-		Content: console.Src,
+	// add console.sol to src map (only for solc >=0.5.0)
+	if c.version.Cmp("0.5.0") >= 0 {
+		srcMap["console.sol"] = src{
+			Content: console.Src,
+		}
 	}
 
 	// build settings

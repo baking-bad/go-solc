@@ -29,17 +29,17 @@ func main() {
 		{
 			BaseURL:    solcBaseURL + "linux-amd64/",
 			Fn:         "params_linux_amd64.go",
-			MinVersion: "0.5.0",
+			MinVersion: "0.4.10",
 		},
 		{
 			BaseURL:    solcBaseURL + "macosx-amd64/",
 			Fn:         "params_darwin_amd64.go",
-			MinVersion: "0.5.0",
+			MinVersion: "0.4.10",
 		},
 		{
 			BaseURL:    solcBaseURL + "macosx-amd64/",
 			Fn:         "params_darwin_arm64.go",
-			MinVersion: "0.8.24",
+			MinVersion: "0.4.10",
 		},
 	}
 
